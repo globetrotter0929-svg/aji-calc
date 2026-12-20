@@ -35,7 +35,7 @@ body {
 .wrap {
   max-width: 680px;
   margin: 0 auto;
-  padding: 8px;
+  padding: 6px;
 }
 
 .grid {
@@ -56,7 +56,7 @@ body {
 .plotRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 4px;
 }
 
 .plotCard {
@@ -67,13 +67,13 @@ body {
 .plotTitle {
   font-size: 15px;
   font-weight: 800;
-  margin: 6px 0 0;
+  margin: 6px 0 2px;
 }
 
 .plotCard svg {
   display: block;
   width: 100%;
-  max-width: 300px;
+  max-width: 320px;
   margin: auto;
 }
 
@@ -201,11 +201,11 @@ body {
 @media (max-width: 520px) {
 
   .wrap {
-    padding: 6px;
+    padding: 5px;
   }
 
   .card {
-    padding: 7px;
+    padding: 6px;
   }
 
   .plotTitle {
@@ -232,7 +232,7 @@ body {
 
 <div class="grid">
 
-<!-- 最上段：巻き回数 -->
+<!-- 巻き回数の円表示 -->
 
 <div class="card">
 
@@ -444,22 +444,26 @@ const $ = id => document.getElementById(id);
 /* 初期設定 */
 
 const values = {
+
   reel: "70",
   komase: "200",
   hookgap: "80",
   shakuri: "50",
   shita: "50"
+
 };
 
-/* 周回ごとの配色 */
+/* 巻き回数ごとの配色 */
 
 const colors = [
-  "#2563eb",
-  "#16a34a",
-  "#ea580c",
-  "#9333ea",
-  "#dc2626",
-  "#0891b2"
+
+  "#111111", // 1巻目：黒
+  "#0047D7", // 2巻目：青
+  "#16A34A", // 3巻目：緑
+  "#EA580C", // 4巻目：オレンジ
+  "#9333EA", // 5巻目：紫
+  "#DC2626"  // 6巻目：赤
+
 ];
 
 const MAX_RINGS = 6;
@@ -542,7 +546,7 @@ function num(key) {
 
 }
 
-/* 円の座標計算 */
+/* 円周上の座標計算 */
 
 function polar(cx, cy, r, deg) {
 
@@ -573,7 +577,7 @@ function arcPath(cx, cy, r, start, end) {
 
 }
 
-/* 多重円による巻き回数の表示 */
+/* 多重円の描画 */
 
 function plot(value, id) {
 
@@ -586,10 +590,12 @@ function plot(value, id) {
     svg.innerHTML = `
       <text
         x="110"
-        y="120"
+        y="110"
         text-anchor="middle"
-        font-size="32"
+        dominant-baseline="central"
+        font-size="40"
         font-weight="800"
+        fill="#111827"
       >-</text>
     `;
 
@@ -601,56 +607,71 @@ function plot(value, id) {
 
   const rounded = Number(value.toFixed(2));
 
+  /* 必要な巻き回数分だけ円を表示 */
+
   const ringCount = Math.max(
-    3,
-    Math.min(MAX_RINGS, Math.ceil(rounded))
+    1,
+    Math.min(
+      MAX_RINGS,
+      Math.ceil(rounded)
+    )
   );
 
   const cx = 110;
   const cy = 110;
 
-  const outerRadius = 91;
+  /* 円の外径 */
 
-  const innerRadius = 42;
+  const outerRadius = 102;
 
-  const gap =
-    (outerRadius - innerRadius) /
-    (ringCount - 1);
+  /* 中央の数字表示領域を確保 */
 
-  const strokeWidth = Math.min(
-    13,
-    gap * 0.72
+  const minimumInnerRadius = 55;
+
+  /* 各円周の太さ */
+
+  const bandWidth = Math.min(
+
+    19,
+
+    (outerRadius - minimumInnerRadius)
+      / ringCount
+
   );
 
   let html = "";
 
-  /* 外周から順に描画 */
+  /* 背景を白にする */
+
+  html += `
+    <circle
+      cx="${cx}"
+      cy="${cy}"
+      r="${outerRadius}"
+      fill="#ffffff"
+    />
+  `;
+
+  /* 外側から順番に円周を描画 */
 
   for (let i = 0; i < ringCount; i++) {
 
-    const radius = outerRadius - i * gap;
+    const radius =
+      outerRadius
+      - bandWidth * (i + 0.5);
 
-    const color = colors[i % colors.length];
+    const color =
+      colors[i % colors.length];
 
     const progress = Math.max(
+
       0,
+
       Math.min(1, rounded - i)
+
     );
 
-    /* 背景円 */
-
-    html += `
-      <circle
-        cx="${cx}"
-        cy="${cy}"
-        r="${radius}"
-        fill="none"
-        stroke="#e5e7eb"
-        stroke-width="${strokeWidth}"
-      />
-    `;
-
-    /* 完了した巻き回数 */
+    /* 1巻き完了した円周 */
 
     if (progress >= 1) {
 
@@ -661,19 +682,20 @@ function plot(value, id) {
           r="${radius}"
           fill="none"
           stroke="${color}"
-          stroke-width="${strokeWidth}"
+          stroke-width="${bandWidth}"
         />
       `;
 
     }
 
-    /* 最後の端数の巻き回数 */
+    /* 端数の巻き回数 */
 
     else if (progress > 0) {
 
       const start = -90;
 
-      const end = start + progress * 360;
+      const end =
+        start + progress * 360;
 
       html += `
         <path
@@ -686,28 +708,8 @@ function plot(value, id) {
           )}"
           fill="none"
           stroke="${color}"
-          stroke-width="${strokeWidth}"
-          stroke-linecap="round"
-        />
-      `;
-
-      /* 巻き終わり位置 */
-
-      const p = polar(
-        cx,
-        cy,
-        radius,
-        end
-      );
-
-      html += `
-        <circle
-          cx="${p.x}"
-          cy="${p.y}"
-          r="${strokeWidth * 0.62}"
-          fill="${color}"
-          stroke="#ffffff"
-          stroke-width="1.5"
+          stroke-width="${bandWidth}"
+          stroke-linecap="butt"
         />
       `;
 
@@ -715,84 +717,59 @@ function plot(value, id) {
 
   }
 
-  /* 12時方向の基準線 */
+  /* 円周の境界線 */
+
+  for (let i = 0; i <= ringCount; i++) {
+
+    const boundaryRadius =
+      outerRadius - bandWidth * i;
+
+    html += `
+      <circle
+        cx="${cx}"
+        cy="${cy}"
+        r="${boundaryRadius}"
+        fill="none"
+        stroke="#111827"
+        stroke-width="0.6"
+      />
+    `;
+
+  }
+
+  /* 12時方向の起点 */
 
   html += `
     <line
-      x1="110"
-      y1="5"
-      x2="110"
-      y2="14"
+      x1="${cx}"
+      y1="1"
+      x2="${cx}"
+      y2="7"
       stroke="#111827"
-      stroke-width="3"
-    />
-  `;
-
-  /* 3時方向の基準線 */
-
-  html += `
-    <line
-      x1="206"
-      y1="110"
-      x2="215"
-      y2="110"
-      stroke="#9ca3af"
       stroke-width="2"
     />
   `;
 
-  /* 6時方向の基準線 */
-
-  html += `
-    <line
-      x1="110"
-      y1="206"
-      x2="110"
-      y2="215"
-      stroke="#9ca3af"
-      stroke-width="2"
-    />
-  `;
-
-  /* 9時方向の基準線 */
-
-  html += `
-    <line
-      x1="5"
-      y1="110"
-      x2="14"
-      y2="110"
-      stroke="#9ca3af"
-      stroke-width="2"
-    />
-  `;
-
-  /* 円中央の巻き回数 */
+  /* 中央に巻き回数のみ表示 */
 
   const label = fmt(rounded);
 
   const fontSize =
-    label.length > 6 ? 16 :
-    label.length > 4 ? 21 : 30;
+    label.length > 7 ? 20 :
+    label.length > 5 ? 28 :
+    label.length > 4 ? 36 : 46;
 
   html += `
     <text
-      x="110"
-      y="111"
+      x="${cx}"
+      y="${cy}"
       text-anchor="middle"
+      dominant-baseline="central"
       font-size="${fontSize}"
       font-weight="800"
+      font-family="Arial, sans-serif"
       fill="#111827"
     >${label}</text>
-
-    <text
-      x="110"
-      y="130"
-      text-anchor="middle"
-      font-size="12"
-      font-weight="700"
-      fill="#6b7280"
-    >巻き</text>
   `;
 
   svg.innerHTML = html;
@@ -801,8 +778,6 @@ function plot(value, id) {
     "aria-label",
     `${label}巻き`
   );
-
-  /* 6巻きを超える場合のみ注意表示 */
 
   overflow.textContent =
     rounded > MAX_RINGS
@@ -833,7 +808,7 @@ function calc() {
 
   const move = komase - shakuri;
 
-  /* コマセ位置への移動巻き回数 */
+  /* コマセ位置移動巻き回数 */
 
   const t1 =
     reel > 0
@@ -851,9 +826,10 @@ function calc() {
 
   $("ue").textContent = fmt(ue);
 
-  $("shita_result").textContent = fmt(shita);
+  $("shita_result").textContent =
+    fmt(shita);
 
-  /* 多重円を更新 */
+  /* 円周表示を更新 */
 
   plot(t1, "turn1");
 
