@@ -1,21 +1,25 @@
 <!doctype html>
 <html lang="ja">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111827">
+
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
+
 <title>ライトアジ棚 計算</title>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
 
 :root {
-  --border: #e5e7eb;
-  --bg: #fafafa;
+  --border: #d1d5db;
+  --bg: #f3f4f6;
   --card: #ffffff;
   --muted: #6b7280;
   --ink: #111827;
@@ -29,86 +33,96 @@ body {
 }
 
 .wrap {
-  max-width: 920px;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 16px;
-}
-
-h1 {
-  font-size: 22px;
-  margin: 6px 0 14px;
+  padding: 8px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 8px;
 }
 
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 14px;
+  border-radius: 14px;
+  padding: 8px;
 }
 
-.muted {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 6px 0;
-}
-
-.out {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--border);
-}
-
-.k {
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.v {
-  font-size: 30px;
-  font-weight: 800;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
+/* 巻き回数の円表示 */
 
 .plotRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 6px;
 }
 
 .plotCard {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 8px;
   min-width: 0;
   text-align: center;
 }
 
 .plotTitle {
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 800;
+  margin: 6px 0 0;
+}
+
+.plotCard svg {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: auto;
+}
+
+.plotOverflow {
+  font-size: 12px;
+  font-weight: 700;
+  color: #dc2626;
+}
+
+/* 上下バリの高さ */
+
+.heightRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.heightCard {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.heightTitle {
+  font-size: 15px;
   font-weight: 700;
 }
 
-.plotNum {
-  font-size: 24px;
+.heightValue {
+  font-size: 36px;
   font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
-svg {
-  display: block;
-  width: 100%;
-  max-width: 180px;
-  margin: auto;
+.heightUnit {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* 入力設定 */
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0 8px;
 }
 
 .fields {
@@ -120,8 +134,9 @@ svg {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   width: 100%;
-  min-height: 48px;
+  min-height: 50px;
   padding: 8px 12px;
   background: white;
   border: 1px solid #94a3b8;
@@ -143,11 +158,13 @@ svg {
   border: 2px solid #2563eb;
 }
 
+/* 数字パッド */
+
 .keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 7px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .keypad[hidden] {
@@ -155,12 +172,12 @@ svg {
 }
 
 .keypad button {
-  min-height: 55px;
+  min-height: 58px;
   border: 1px solid #94a3b8;
   border-radius: 10px;
   background: white;
   color: #111827;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
   touch-action: manipulation;
   cursor: pointer;
@@ -178,459 +195,843 @@ svg {
   grid-column: span 2;
   background: #111827;
   color: white;
-  font-size: 18px;
-}
-
-.colorRow {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-
-.colorRow input {
-  width: 42px;
-  height: 36px;
-  padding: 0;
-  border: none;
-}
-
-.note {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 8px;
-}
-
-@media (min-width: 900px) {
-  .grid {
-    grid-template-columns: 1.1fr .9fr;
-  }
+  font-size: 20px;
 }
 
 @media (max-width: 520px) {
+
   .wrap {
-    padding: 10px;
+    padding: 6px;
   }
 
   .card {
-    padding: 10px;
+    padding: 7px;
   }
 
-  .v {
-    font-size: 25px;
-  }
-
-  .k {
+  .plotTitle {
     font-size: 13px;
   }
 
-  .out {
-    padding: 6px 0;
+  .heightValue {
+    font-size: 34px;
   }
+
+  .field {
+    min-height: 48px;
+  }
+
 }
+
 </style>
+
 </head>
 
 <body>
 
 <div class="wrap">
 
-<h1>ライトアジ棚 計算</h1>
-
 <div class="grid">
 
-<div class="card">
-
-<div class="muted">計算結果</div>
-
-<div class="out">
-  <div class="k">うえバリ</div>
-  <div class="v"><span id="ue">-</span> cm</div>
-</div>
-
-<div class="out">
-  <div class="k">コマセ位置移動巻き回数</div>
-  <div class="v"><span id="turn1">-</span> 巻き</div>
-</div>
-
-<div class="out">
-  <div class="k">煙幕への移動巻き回数</div>
-  <div class="v"><span id="turn2">-</span> 巻き</div>
-</div>
-
-<div class="plotRow">
-
-<div class="plotCard">
-
-  <div class="plotTitle">コマセ位置移動</div>
-  <div class="plotNum" id="turn1_num">-</div>
-
-  <svg viewBox="0 0 200 200">
-    <circle cx="100" cy="100" r="72"
-      fill="none" stroke="#e5e7eb" stroke-width="14"/>
-
-    <path id="turn1_arc"
-      fill="none" stroke-width="14"
-      stroke-linecap="round"/>
-
-    <circle id="turn1_dot" r="8"/>
-
-    <text id="turn1_center"
-      x="100" y="108"
-      text-anchor="middle"
-      font-size="28"
-      font-weight="800">-</text>
-  </svg>
-
-</div>
-
-<div class="plotCard">
-
-  <div class="plotTitle">煙幕への移動</div>
-  <div class="plotNum" id="turn2_num">-</div>
-
-  <svg viewBox="0 0 200 200">
-    <circle cx="100" cy="100" r="72"
-      fill="none" stroke="#e5e7eb" stroke-width="14"/>
-
-    <path id="turn2_arc"
-      fill="none" stroke-width="14"
-      stroke-linecap="round"/>
-
-    <circle id="turn2_dot" r="8"/>
-
-    <text id="turn2_center"
-      x="100" y="108"
-      text-anchor="middle"
-      font-size="28"
-      font-weight="800">-</text>
-  </svg>
-
-</div>
-
-</div>
-
-<div class="note">
-  円1周＝1巻き／周回ごとに色変更
-</div>
-
-</div>
+<!-- 最上段：巻き回数 -->
 
 <div class="card">
 
-<div class="muted">入力設定</div>
+  <div class="plotRow">
 
-<div class="fields">
+    <div class="plotCard">
 
-<button class="field" data-field="reel">
-  <span>1リール巻き</span>
-  <strong id="reel_display">70 cm</strong>
-</button>
+      <div class="plotTitle">
+        コマセ位置移動
+      </div>
 
-<button class="field" data-field="komase">
-  <span>コマセカゴからしたバリ</span>
-  <strong id="komase_display">200 cm</strong>
-</button>
+      <svg
+        id="turn1_svg"
+        viewBox="0 0 220 220"
+        role="img"
+        aria-label="コマセ位置移動巻き回数">
+      </svg>
 
-<button class="field" data-field="shakuri">
-  <span>シャクリ幅</span>
-  <strong id="shakuri_display">50 cm</strong>
-</button>
+      <div
+        class="plotOverflow"
+        id="turn1_overflow">
+      </div>
 
-<button class="field" data-field="shita">
-  <span>したバリ</span>
-  <strong id="shita_display">50 cm</strong>
-</button>
+    </div>
+
+    <div class="plotCard">
+
+      <div class="plotTitle">
+        煙幕への移動
+      </div>
+
+      <svg
+        id="turn2_svg"
+        viewBox="0 0 220 220"
+        role="img"
+        aria-label="煙幕への移動巻き回数">
+      </svg>
+
+      <div
+        class="plotOverflow"
+        id="turn2_overflow">
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 上下バリの高さ -->
+
+  <div class="heightRow">
+
+    <div class="heightCard">
+
+      <div class="heightTitle">
+        うえバリ
+      </div>
+
+      <div class="heightValue">
+
+        <span id="ue">-</span>
+
+        <span class="heightUnit">cm</span>
+
+      </div>
+
+    </div>
+
+    <div class="heightCard">
+
+      <div class="heightTitle">
+        したバリ
+      </div>
+
+      <div class="heightValue">
+
+        <span id="shita_result">-</span>
+
+        <span class="heightUnit">cm</span>
+
+      </div>
+
+    </div>
+
+  </div>
 
 </div>
 
-<div class="muted" id="keyhint">
-  変更する項目をタップ
+<!-- 入力設定 -->
+
+<div class="card">
+
+  <div class="muted">
+    入力設定
+  </div>
+
+  <div class="fields">
+
+    <button
+      type="button"
+      class="field"
+      data-field="reel">
+
+      <span>1リール巻き</span>
+
+      <strong id="reel_display">
+        70 cm
+      </strong>
+
+    </button>
+
+    <button
+      type="button"
+      class="field"
+      data-field="komase">
+
+      <span>コマセカゴからしたバリ</span>
+
+      <strong id="komase_display">
+        200 cm
+      </strong>
+
+    </button>
+
+    <button
+      type="button"
+      class="field"
+      data-field="hookgap">
+
+      <span>上下バリ間隔</span>
+
+      <strong id="hookgap_display">
+        80 cm
+      </strong>
+
+    </button>
+
+    <button
+      type="button"
+      class="field"
+      data-field="shakuri">
+
+      <span>シャクリ幅</span>
+
+      <strong id="shakuri_display">
+        50 cm
+      </strong>
+
+    </button>
+
+    <button
+      type="button"
+      class="field"
+      data-field="shita">
+
+      <span>したバリ</span>
+
+      <strong id="shita_display">
+        50 cm
+      </strong>
+
+    </button>
+
+  </div>
+
+  <div class="muted" id="keyhint">
+    変更する項目をタップ
+  </div>
+
+  <!-- 数字パッド -->
+
+  <div class="keypad" id="keypad" hidden>
+
+    <button data-key="1">1</button>
+    <button data-key="2">2</button>
+    <button data-key="3">3</button>
+
+    <button data-key="4">4</button>
+    <button data-key="5">5</button>
+    <button data-key="6">6</button>
+
+    <button data-key="7">7</button>
+    <button data-key="8">8</button>
+    <button data-key="9">9</button>
+
+    <button data-key=".">.</button>
+    <button data-key="0">0</button>
+    <button data-key="back">⌫</button>
+
+    <button data-key="clear" id="clear">
+      クリア
+    </button>
+
+    <button id="done">
+      入力完了
+    </button>
+
+  </div>
+
 </div>
 
-<div class="keypad" id="keypad" hidden>
-
-  <button data-key="1">1</button>
-  <button data-key="2">2</button>
-  <button data-key="3">3</button>
-
-  <button data-key="4">4</button>
-  <button data-key="5">5</button>
-  <button data-key="6">6</button>
-
-  <button data-key="7">7</button>
-  <button data-key="8">8</button>
-  <button data-key="9">9</button>
-
-  <button data-key=".">.</button>
-  <button data-key="0">0</button>
-  <button data-key="back">⌫</button>
-
-  <button data-key="clear" id="clear">クリア</button>
-  <button id="done">入力完了</button>
-
 </div>
 
-<div class="muted" style="margin-top:16px">
-  周回ごとの色順（自由変更）
-</div>
-
-<div class="colorRow" id="colorControls"></div>
-
-<div class="note">
-  色を変更すると即反映されます。
-</div>
-
-</div>
-</div>
 </div>
 
 <script>
 
 const $ = id => document.getElementById(id);
 
+/* 初期設定 */
+
 const values = {
   reel: "70",
   komase: "200",
+  hookgap: "80",
   shakuri: "50",
   shita: "50"
 };
 
-const defaultPalette = [
-  "#111827",
+/* 周回ごとの配色 */
+
+const colors = [
   "#2563eb",
   "#16a34a",
   "#ea580c",
-  "#db2777",
-  "#7c3aed"
+  "#9333ea",
+  "#dc2626",
+  "#0891b2"
 ];
 
-let palette = [...defaultPalette];
+const MAX_RINGS = 6;
 
 let active = null;
 let fresh = true;
+let previousValue = "";
+
+/* 保存された入力値の復元 */
+
+try {
+
+  const saved = JSON.parse(
+    localStorage.getItem("ajiCalcValues")
+  );
+
+  if (saved) {
+
+    Object.keys(values).forEach(key => {
+
+      const v = Number(saved[key]);
+
+      if (
+        saved[key] !== undefined &&
+        saved[key] !== null &&
+        saved[key] !== "" &&
+        Number.isFinite(v) &&
+        v >= 0 &&
+        (key !== "reel" || v > 0)
+      ) {
+
+        values[key] = String(saved[key]);
+
+      }
+
+    });
+
+  }
+
+} catch (e) {}
+
+/* 入力値の保存 */
+
+function saveValues() {
+
+  try {
+
+    localStorage.setItem(
+      "ajiCalcValues",
+      JSON.stringify(values)
+    );
+
+  } catch (e) {}
+
+}
+
+/* 数値の表示形式 */
 
 function fmt(n) {
+
   if (!Number.isFinite(n)) return "-";
+
   return n.toFixed(2)
     .replace(/\.00$/, "")
     .replace(/(\.\d)0$/, "$1");
+
 }
 
 function num(key) {
+
   const v = values[key];
-  if (v === "" || v === ".") return NaN;
+
+  if (v === "" || v === ".") {
+
+    return NaN;
+
+  }
+
   return Number(v);
+
 }
 
+/* 円の座標計算 */
+
 function polar(cx, cy, r, deg) {
+
   const rad = deg * Math.PI / 180;
 
   return {
+
     x: cx + r * Math.cos(rad),
+
     y: cy + r * Math.sin(rad)
+
   };
+
 }
+
+/* 円弧の生成 */
 
 function arcPath(cx, cy, r, start, end) {
 
   const p1 = polar(cx, cy, r, start);
+
   const p2 = polar(cx, cy, r, end);
+
   const large = end - start > 180 ? 1 : 0;
 
   return `M ${p1.x} ${p1.y}
     A ${r} ${r} 0 ${large} 1 ${p2.x} ${p2.y}`;
+
 }
+
+/* 多重円による巻き回数の表示 */
 
 function plot(value, id) {
 
-  const arc = $(id + "_arc");
-  const dot = $(id + "_dot");
-  const center = $(id + "_center");
-  const total = $(id + "_num");
+  const svg = $(id + "_svg");
+
+  const overflow = $(id + "_overflow");
 
   if (!Number.isFinite(value) || value < 0) {
-    arc.setAttribute("d", "");
-    dot.setAttribute("visibility", "hidden");
-    center.textContent = "-";
-    total.textContent = "-";
+
+    svg.innerHTML = `
+      <text
+        x="110"
+        y="120"
+        text-anchor="middle"
+        font-size="32"
+        font-weight="800"
+      >-</text>
+    `;
+
+    overflow.textContent = "";
+
     return;
+
   }
 
-  const turns = Math.floor(value);
-  const fraction = value - turns;
-  const color = palette[turns % palette.length];
+  const rounded = Number(value.toFixed(2));
 
-  const start = -90;
-  const end = start + fraction * 360;
-
-  arc.setAttribute(
-    "d",
-    fraction === 0
-      ? ""
-      : arcPath(100, 100, 72, start, end)
+  const ringCount = Math.max(
+    3,
+    Math.min(MAX_RINGS, Math.ceil(rounded))
   );
 
-  arc.setAttribute("stroke", color);
+  const cx = 110;
+  const cy = 110;
 
-  const p = polar(100, 100, 72, end);
+  const outerRadius = 91;
 
-  dot.setAttribute("visibility", "visible");
-  dot.setAttribute("fill", color);
-  dot.setAttribute("cx", p.x);
-  dot.setAttribute("cy", p.y);
+  const innerRadius = 42;
 
-  center.textContent = fmt(fraction);
-  total.textContent = fmt(value);
+  const gap =
+    (outerRadius - innerRadius) /
+    (ringCount - 1);
+
+  const strokeWidth = Math.min(
+    13,
+    gap * 0.72
+  );
+
+  let html = "";
+
+  /* 外周から順に描画 */
+
+  for (let i = 0; i < ringCount; i++) {
+
+    const radius = outerRadius - i * gap;
+
+    const color = colors[i % colors.length];
+
+    const progress = Math.max(
+      0,
+      Math.min(1, rounded - i)
+    );
+
+    /* 背景円 */
+
+    html += `
+      <circle
+        cx="${cx}"
+        cy="${cy}"
+        r="${radius}"
+        fill="none"
+        stroke="#e5e7eb"
+        stroke-width="${strokeWidth}"
+      />
+    `;
+
+    /* 完了した巻き回数 */
+
+    if (progress >= 1) {
+
+      html += `
+        <circle
+          cx="${cx}"
+          cy="${cy}"
+          r="${radius}"
+          fill="none"
+          stroke="${color}"
+          stroke-width="${strokeWidth}"
+        />
+      `;
+
+    }
+
+    /* 最後の端数の巻き回数 */
+
+    else if (progress > 0) {
+
+      const start = -90;
+
+      const end = start + progress * 360;
+
+      html += `
+        <path
+          d="${arcPath(
+            cx,
+            cy,
+            radius,
+            start,
+            end
+          )}"
+          fill="none"
+          stroke="${color}"
+          stroke-width="${strokeWidth}"
+          stroke-linecap="round"
+        />
+      `;
+
+      /* 巻き終わり位置 */
+
+      const p = polar(
+        cx,
+        cy,
+        radius,
+        end
+      );
+
+      html += `
+        <circle
+          cx="${p.x}"
+          cy="${p.y}"
+          r="${strokeWidth * 0.62}"
+          fill="${color}"
+          stroke="#ffffff"
+          stroke-width="1.5"
+        />
+      `;
+
+    }
+
+  }
+
+  /* 12時方向の基準線 */
+
+  html += `
+    <line
+      x1="110"
+      y1="5"
+      x2="110"
+      y2="14"
+      stroke="#111827"
+      stroke-width="3"
+    />
+  `;
+
+  /* 3時方向の基準線 */
+
+  html += `
+    <line
+      x1="206"
+      y1="110"
+      x2="215"
+      y2="110"
+      stroke="#9ca3af"
+      stroke-width="2"
+    />
+  `;
+
+  /* 6時方向の基準線 */
+
+  html += `
+    <line
+      x1="110"
+      y1="206"
+      x2="110"
+      y2="215"
+      stroke="#9ca3af"
+      stroke-width="2"
+    />
+  `;
+
+  /* 9時方向の基準線 */
+
+  html += `
+    <line
+      x1="5"
+      y1="110"
+      x2="14"
+      y2="110"
+      stroke="#9ca3af"
+      stroke-width="2"
+    />
+  `;
+
+  /* 円中央の巻き回数 */
+
+  const label = fmt(rounded);
+
+  const fontSize =
+    label.length > 6 ? 16 :
+    label.length > 4 ? 21 : 30;
+
+  html += `
+    <text
+      x="110"
+      y="111"
+      text-anchor="middle"
+      font-size="${fontSize}"
+      font-weight="800"
+      fill="#111827"
+    >${label}</text>
+
+    <text
+      x="110"
+      y="130"
+      text-anchor="middle"
+      font-size="12"
+      font-weight="700"
+      fill="#6b7280"
+    >巻き</text>
+  `;
+
+  svg.innerHTML = html;
+
+  svg.setAttribute(
+    "aria-label",
+    `${label}巻き`
+  );
+
+  /* 6巻きを超える場合のみ注意表示 */
+
+  overflow.textContent =
+    rounded > MAX_RINGS
+      ? "円表示は6巻まで"
+      : "";
+
 }
+
+/* 計算処理 */
 
 function calc() {
 
   const reel = num("reel");
+
   const komase = num("komase");
+
+  const hookgap = num("hookgap");
+
   const shakuri = num("shakuri");
+
   const shita = num("shita");
 
-  const ue = shita + shakuri;
+  /* うえバリの高さ */
+
+  const ue = shita + hookgap;
+
+  /* 煙幕への移動距離 */
+
   const move = komase - shakuri;
 
-  const t1 = reel > 0
-    ? shita / reel
-    : NaN;
+  /* コマセ位置への移動巻き回数 */
 
-  const t2 = reel > 0 && move >= 0
-    ? move / reel
-    : NaN;
+  const t1 =
+    reel > 0
+      ? shita / reel
+      : NaN;
+
+  /* 煙幕への移動巻き回数 */
+
+  const t2 =
+    reel > 0 && move >= 0
+      ? move / reel
+      : NaN;
+
+  /* 上下バリの高さを表示 */
 
   $("ue").textContent = fmt(ue);
-  $("turn1").textContent = fmt(t1);
-  $("turn2").textContent = fmt(t2);
+
+  $("shita_result").textContent = fmt(shita);
+
+  /* 多重円を更新 */
 
   plot(t1, "turn1");
+
   plot(t2, "turn2");
+
 }
+
+/* 入力表示の更新 */
 
 function updateDisplay() {
 
   Object.keys(values).forEach(key => {
+
     $(key + "_display").textContent =
       (values[key] || "—") + " cm";
+
   });
 
   calc();
+
 }
 
-document.querySelectorAll(".field").forEach(button => {
+/* 入力値の検証 */
 
-  button.addEventListener("click", () => {
+function validValue(key) {
 
-    active = button.dataset.field;
-    fresh = true;
+  const v = num(key);
 
-    document.querySelectorAll(".field").forEach(b => {
-      b.classList.toggle("selected", b === button);
+  return Number.isFinite(v) &&
+    v >= 0 &&
+    (key !== "reel" || v > 0);
+
+}
+
+/* 入力項目の選択 */
+
+document.querySelectorAll(".field")
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      if (active && !validValue(active)) {
+
+        values[active] = previousValue;
+
+        updateDisplay();
+
+      }
+
+      saveValues();
+
+      active = button.dataset.field;
+
+      previousValue = values[active];
+
+      fresh = true;
+
+      document.querySelectorAll(".field")
+        .forEach(b => {
+
+          b.classList.toggle(
+            "selected",
+            b === button
+          );
+
+        });
+
+      $("keypad").hidden = false;
+
+      $("keyhint").textContent =
+        button.querySelector("span")
+          .textContent + " を入力";
+
+      $("keypad").scrollIntoView({
+        block: "nearest"
+      });
+
     });
 
-    $("keypad").hidden = false;
+  });
 
-    $("keyhint").textContent =
-      button.querySelector("span").textContent + " を入力";
+/* 数字パッドの処理 */
 
-    $("keypad").scrollIntoView({
-      block: "nearest"
+document.querySelectorAll("[data-key]")
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      if (!active) return;
+
+      const key = button.dataset.key;
+
+      let v = values[active];
+
+      if (key === "clear") {
+
+        v = "";
+
+      } else if (key === "back") {
+
+        v = v.slice(0, -1);
+
+      } else {
+
+        if (fresh) v = "";
+
+        if (key === "." && v.includes(".")) {
+          return;
+        }
+
+        if (key === "." && !v) {
+          v = "0";
+        }
+
+        if (v.length >= 9) return;
+
+        v += key;
+
+      }
+
+      fresh = false;
+
+      values[active] = v;
+
+      updateDisplay();
+
     });
+
   });
-});
 
-document.querySelectorAll("[data-key]").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    if (!active) return;
-
-    const key = button.dataset.key;
-    let v = values[active];
-
-    if (key === "clear") {
-
-      v = "";
-
-    } else if (key === "back") {
-
-      v = v.slice(0, -1);
-
-    } else {
-
-      if (fresh) v = "";
-
-      if (key === "." && v.includes(".")) return;
-
-      if (key === "." && !v) v = "0";
-
-      if (v.length >= 9) return;
-
-      v += key;
-    }
-
-    fresh = false;
-
-    values[active] = v;
-
-    updateDisplay();
-  });
-});
+/* 入力完了 */
 
 $("done").addEventListener("click", () => {
 
-  if (active) {
+  if (active && !validValue(active)) {
 
-    const v = num(active);
+    $("keyhint").textContent =
+      "有効な数値を入力してください";
 
-    if (!Number.isFinite(v) ||
-        (active === "reel" && v <= 0)) {
+    return;
 
-      $("keyhint").textContent =
-        "有効な数値を入力してください";
-
-      return;
-    }
   }
+
+  saveValues();
 
   active = null;
 
   $("keypad").hidden = true;
 
-  document.querySelectorAll(".field").forEach(b => {
-    b.classList.remove("selected");
-  });
+  document.querySelectorAll(".field")
+    .forEach(b => {
+
+      b.classList.remove("selected");
+
+    });
 
   $("keyhint").textContent =
     "変更する項目をタップ";
-});
 
-palette.forEach((color, i) => {
-
-  const input = document.createElement("input");
-
-  input.type = "color";
-  input.value = color;
-
-  input.addEventListener("input", e => {
-
-    palette[i] = e.target.value;
-
-    calc();
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
   });
 
-  $("colorControls").appendChild(input);
 });
+
+/* 初期表示 */
 
 updateDisplay();
 
+/* オフライン対応 */
+
 if ("serviceWorker" in navigator) {
+
   navigator.serviceWorker
     .register("./service-worker.js")
     .catch(console.error);
+
 }
 
 </script>
