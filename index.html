@@ -3,7 +3,8 @@
 <head>
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111827">
 
 <link rel="manifest" href="./manifest.json">
@@ -51,7 +52,7 @@ body {
   padding: 8px;
 }
 
-/* 巻き回数の円表示 */
+/* 円周表示 */
 
 .plotRow {
   display: grid;
@@ -115,6 +116,62 @@ body {
 .heightUnit {
   font-size: 17px;
   font-weight: 700;
+}
+
+.warning {
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 6px;
+}
+
+.warning:empty {
+  display: none;
+}
+
+/* 潮流選択 */
+
+.currentTitle {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 2px 0 8px;
+}
+
+.currentRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.currentButton {
+  min-width: 0;
+  min-height: 66px;
+  padding: 6px 1px;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 9px;
+  color: #111827;
+  font-size: 12px;
+  font-weight: 700;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.currentButton strong {
+  display: block;
+  font-size: 23px;
+  margin-top: 4px;
+}
+
+.currentButton.selected {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.currentButton:active {
+  opacity: 0.75;
 }
 
 /* 入力設定 */
@@ -198,6 +255,8 @@ body {
   font-size: 20px;
 }
 
+/* スマートフォン表示 */
+
 @media (max-width: 520px) {
 
   .wrap {
@@ -220,6 +279,14 @@ body {
     min-height: 48px;
   }
 
+  .currentButton {
+    font-size: 11px;
+  }
+
+  .currentButton strong {
+    font-size: 21px;
+  }
+
 }
 
 </style>
@@ -232,23 +299,25 @@ body {
 
 <div class="grid">
 
-<!-- 巻き回数の円表示 -->
+<!-- 計算結果 -->
 
 <div class="card">
 
   <div class="plotRow">
 
+    <!-- 海底からコマセカゴ -->
+
     <div class="plotCard">
 
       <div class="plotTitle">
-        コマセ位置移動
+        海底からコマセカゴ
       </div>
 
       <svg
         id="turn1_svg"
         viewBox="0 0 220 220"
         role="img"
-        aria-label="コマセ位置移動巻き回数">
+        aria-label="海底からコマセカゴの巻き回数">
       </svg>
 
       <div
@@ -257,6 +326,8 @@ body {
       </div>
 
     </div>
+
+    <!-- 煙幕への移動 -->
 
     <div class="plotCard">
 
@@ -318,6 +389,77 @@ body {
 
   </div>
 
+  <div class="warning" id="warning"></div>
+
+</div>
+
+<!-- 潮流選択 -->
+
+<div class="card">
+
+  <div class="currentTitle">
+    潮流・モトス角度
+  </div>
+
+  <div class="currentRow">
+
+    <button
+      type="button"
+      class="currentButton"
+      data-current="0">
+
+      潮止まり
+
+      <strong>0°</strong>
+
+    </button>
+
+    <button
+      type="button"
+      class="currentButton"
+      data-current="10">
+
+      緩い
+
+      <strong>10°</strong>
+
+    </button>
+
+    <button
+      type="button"
+      class="currentButton"
+      data-current="20">
+
+      適度
+
+      <strong>20°</strong>
+
+    </button>
+
+    <button
+      type="button"
+      class="currentButton"
+      data-current="30">
+
+      やや速い
+
+      <strong>30°</strong>
+
+    </button>
+
+    <button
+      type="button"
+      class="currentButton"
+      data-current="45">
+
+      速い
+
+      <strong>45°</strong>
+
+    </button>
+
+  </div>
+
 </div>
 
 <!-- 入力設定 -->
@@ -348,10 +490,10 @@ body {
       class="field"
       data-field="komase">
 
-      <span>コマセカゴからしたバリ</span>
+      <span>コマセカゴからしたバリまでの長さ</span>
 
       <strong id="komase_display">
-        200 cm
+        180 cm
       </strong>
 
     </button>
@@ -372,6 +514,19 @@ body {
     <button
       type="button"
       class="field"
+      data-field="branch">
+
+      <span>枝ス長</span>
+
+      <strong id="branch_display">
+        18 cm
+      </strong>
+
+    </button>
+
+    <button
+      type="button"
+      class="field"
       data-field="shakuri">
 
       <span>シャクリ幅</span>
@@ -385,11 +540,11 @@ body {
     <button
       type="button"
       class="field"
-      data-field="shita">
+      data-field="startHeight">
 
-      <span>したバリ</span>
+      <span>コマセ撒き開始高さ</span>
 
-      <strong id="shita_display">
+      <strong id="startHeight_display">
         50 cm
       </strong>
 
@@ -446,14 +601,55 @@ const $ = id => document.getElementById(id);
 const values = {
 
   reel: "70",
-  komase: "200",
+
+  komase: "180",
+
   hookgap: "80",
+
+  branch: "18",
+
   shakuri: "50",
-  shita: "50"
+
+  startHeight: "50"
 
 };
 
-/* 巻き回数ごとの配色 */
+/* 潮流別角度設定 */
+
+const currentSettings = {
+
+  0: {
+    mainAngle: 0,
+    branchAngle: 0
+  },
+
+  10: {
+    mainAngle: 10,
+    branchAngle: 18
+  },
+
+  20: {
+    mainAngle: 20,
+    branchAngle: 35
+  },
+
+  30: {
+    mainAngle: 30,
+    branchAngle: 50
+  },
+
+  45: {
+    mainAngle: 45,
+    branchAngle: 70
+  }
+
+};
+
+/* 初期潮流：適度 */
+
+let current = 20;
+
+/* 巻き回数別の配色 */
 
 const colors = [
 
@@ -468,34 +664,42 @@ const colors = [
 
 const MAX_RINGS = 6;
 
+/* 入力操作用 */
+
 let active = null;
 let fresh = true;
 let previousValue = "";
+
+/* 新しい保存キー */
+
+const STORAGE_KEY = "ajiCalcValues_v2";
 
 /* 保存された入力値の復元 */
 
 try {
 
   const saved = JSON.parse(
-    localStorage.getItem("ajiCalcValues")
+    localStorage.getItem(STORAGE_KEY)
   );
 
-  if (saved) {
+  if (saved && saved.values) {
 
     Object.keys(values).forEach(key => {
 
-      const v = Number(saved[key]);
+      const raw = saved.values[key];
+
+      const v = Number(raw);
 
       if (
-        saved[key] !== undefined &&
-        saved[key] !== null &&
-        saved[key] !== "" &&
+        raw !== undefined &&
+        raw !== null &&
+        raw !== "" &&
         Number.isFinite(v) &&
         v >= 0 &&
         (key !== "reel" || v > 0)
       ) {
 
-        values[key] = String(saved[key]);
+        values[key] = String(raw);
 
       }
 
@@ -503,17 +707,38 @@ try {
 
   }
 
+  if (
+    saved &&
+    Object.prototype.hasOwnProperty.call(
+      currentSettings,
+      saved.current
+    )
+  ) {
+
+    current = Number(saved.current);
+
+  }
+
 } catch (e) {}
 
-/* 入力値の保存 */
+/* 入力値と潮流条件の保存 */
 
 function saveValues() {
 
   try {
 
     localStorage.setItem(
-      "ajiCalcValues",
-      JSON.stringify(values)
+
+      STORAGE_KEY,
+
+      JSON.stringify({
+
+        values: values,
+
+        current: current
+
+      })
+
     );
 
   } catch (e) {}
@@ -532,6 +757,19 @@ function fmt(n) {
 
 }
 
+/* 高さの表示形式 */
+
+function fmtHeight(n) {
+
+  if (!Number.isFinite(n)) return "-";
+
+  return n.toFixed(1)
+    .replace(/\.0$/, "");
+
+}
+
+/* 数値取得 */
+
 function num(key) {
 
   const v = values[key];
@@ -546,11 +784,19 @@ function num(key) {
 
 }
 
+/* 角度変換 */
+
+function radians(degrees) {
+
+  return degrees * Math.PI / 180;
+
+}
+
 /* 円周上の座標計算 */
 
 function polar(cx, cy, r, deg) {
 
-  const rad = deg * Math.PI / 180;
+  const rad = radians(deg);
 
   return {
 
@@ -601,47 +847,66 @@ function plot(value, id) {
 
     overflow.textContent = "";
 
+    svg.setAttribute(
+      "aria-label",
+      "計算不可"
+    );
+
     return;
 
   }
 
   const rounded = Number(value.toFixed(2));
 
-  /* 必要な巻き回数分だけ円を表示 */
+  const ringCount = Math.min(
 
-  const ringCount = Math.max(
-    1,
-    Math.min(
-      MAX_RINGS,
-      Math.ceil(rounded)
-    )
+    MAX_RINGS,
+
+    Math.ceil(rounded)
+
   );
 
   const cx = 110;
-  const cy = 110;
 
-  /* 円の外径 */
+  const cy = 110;
 
   const outerRadius = 102;
 
-  /* 中央の数字表示領域を確保 */
+  const minimumInnerRadius = 52;
 
-  const minimumInnerRadius = 55;
+  /* 完了周回は細く、最終周回は太く */
 
-  /* 各円周の太さ */
+  const completedWidth = 8;
 
-  const bandWidth = Math.min(
+  const finalWidth = 24;
 
-    19,
+  const requiredWidth =
 
-    (outerRadius - minimumInnerRadius)
-      / ringCount
+    Math.max(0, ringCount - 1)
+      * completedWidth
 
-  );
+    + (ringCount > 0 ? finalWidth : 0);
+
+  const availableWidth =
+
+    outerRadius - minimumInnerRadius;
+
+  /* 周回数が多い場合は太さを自動調整 */
+
+  const scale = requiredWidth > 0
+
+    ? Math.min(
+        1,
+        availableWidth / requiredWidth
+      )
+
+    : 1;
 
   let html = "";
 
-  /* 背景を白にする */
+  let currentRadius = outerRadius;
+
+  /* 背景 */
 
   html += `
     <circle
@@ -652,15 +917,28 @@ function plot(value, id) {
     />
   `;
 
-  /* 外側から順番に円周を描画 */
+  /* 外側から円周を描画 */
 
   for (let i = 0; i < ringCount; i++) {
 
+    const isFinalRing =
+
+      i === ringCount - 1;
+
+    const bandWidth =
+
+      (
+        isFinalRing
+          ? finalWidth
+          : completedWidth
+      ) * scale;
+
     const radius =
-      outerRadius
-      - bandWidth * (i + 0.5);
+
+      currentRadius - bandWidth / 2;
 
     const color =
+
       colors[i % colors.length];
 
     const progress = Math.max(
@@ -688,13 +966,14 @@ function plot(value, id) {
 
     }
 
-    /* 端数の巻き回数 */
+    /* 最終周回の端数 */
 
     else if (progress > 0) {
 
       const start = -90;
 
       const end =
+
         start + progress * 360;
 
       html += `
@@ -715,20 +994,32 @@ function plot(value, id) {
 
     }
 
-  }
-
-  /* 円周の境界線 */
-
-  for (let i = 0; i <= ringCount; i++) {
-
-    const boundaryRadius =
-      outerRadius - bandWidth * i;
+    /* 円周の外側境界 */
 
     html += `
       <circle
         cx="${cx}"
         cy="${cy}"
-        r="${boundaryRadius}"
+        r="${currentRadius}"
+        fill="none"
+        stroke="#111827"
+        stroke-width="0.6"
+      />
+    `;
+
+    currentRadius -= bandWidth;
+
+  }
+
+  /* 最内周の境界 */
+
+  if (ringCount > 0) {
+
+    html += `
+      <circle
+        cx="${cx}"
+        cy="${cy}"
+        r="${currentRadius}"
         fill="none"
         stroke="#111827"
         stroke-width="0.6"
@@ -739,24 +1030,31 @@ function plot(value, id) {
 
   /* 12時方向の起点 */
 
-  html += `
-    <line
-      x1="${cx}"
-      y1="1"
-      x2="${cx}"
-      y2="7"
-      stroke="#111827"
-      stroke-width="2"
-    />
-  `;
+  if (ringCount > 0) {
 
-  /* 中央に巻き回数のみ表示 */
+    html += `
+      <line
+        x1="${cx}"
+        y1="1"
+        x2="${cx}"
+        y2="7"
+        stroke="#111827"
+        stroke-width="2"
+      />
+    `;
+
+  }
+
+  /* 中央の数値 */
 
   const label = fmt(rounded);
 
   const fontSize =
+
     label.length > 7 ? 20 :
+
     label.length > 5 ? 28 :
+
     label.length > 4 ? 36 : 46;
 
   html += `
@@ -775,13 +1073,19 @@ function plot(value, id) {
   svg.innerHTML = html;
 
   svg.setAttribute(
+
     "aria-label",
+
     `${label}巻き`
+
   );
 
   overflow.textContent =
+
     rounded > MAX_RINGS
+
       ? "円表示は6巻まで"
+
       : "";
 
 }
@@ -796,77 +1100,272 @@ function calc() {
 
   const hookgap = num("hookgap");
 
+  const branch = num("branch");
+
   const shakuri = num("shakuri");
 
-  const shita = num("shita");
+  const startHeight = num("startHeight");
 
-  /* うえバリの高さ */
+  /* 入力値確認 */
 
-  const ue = shita + hookgap;
+  const inputs = [
 
-  /* 煙幕への移動距離 */
+    reel,
 
-  const move = komase - shakuri;
+    komase,
 
-  /* コマセ位置移動巻き回数 */
+    hookgap,
+
+    branch,
+
+    shakuri,
+
+    startHeight
+
+  ];
+
+  if (
+
+    inputs.some(
+      v => !Number.isFinite(v) || v < 0
+    )
+
+    || reel <= 0
+
+    || hookgap > komase
+
+  ) {
+
+    $("ue").textContent = "-";
+
+    $("shita_result").textContent = "-";
+
+    plot(NaN, "turn1");
+
+    plot(NaN, "turn2");
+
+    $("warning").textContent =
+
+      hookgap > komase
+
+        ? "上下バリ間隔が仕掛け長を超えています"
+
+        : "入力値を確認してください";
+
+    return;
+
+  }
+
+  /* 潮流条件 */
+
+  const setting = currentSettings[current];
+
+  const alpha = radians(
+
+    setting.mainAngle
+
+  );
+
+  const beta = radians(
+
+    setting.branchAngle
+
+  );
+
+  /* コマセカゴからしたバリまでの鉛直距離 */
+
+  const mainVertical =
+
+    komase * Math.cos(alpha);
+
+  /* コマセカゴから枝ス接続点までの鉛直距離 */
+
+  const junctionVertical =
+
+    (komase - hookgap)
+      * Math.cos(alpha);
+
+  /* 枝スの鉛直長 */
+
+  const branchVertical =
+
+    branch * Math.cos(beta);
+
+  /* コマセカゴからうえバリまでの鉛直距離 */
+
+  const upperVertical =
+
+    junctionVertical + branchVertical;
+
+  /* コマセ煙幕の上端 */
+
+  const smokeTop =
+
+    startHeight + shakuri;
+
+  /* 海底からコマセカゴまでの巻き回数 */
 
   const t1 =
-    reel > 0
-      ? shita / reel
-      : NaN;
+
+    startHeight / reel;
+
+  /* うえバリを煙幕上端に合わせる追加移動距離 */
+
+  const move =
+
+    upperVertical;
 
   /* 煙幕への移動巻き回数 */
 
   const t2 =
-    reel > 0 && move >= 0
-      ? move / reel
-      : NaN;
 
-  /* 上下バリの高さを表示 */
+    move / reel;
 
-  $("ue").textContent = fmt(ue);
+  /* 最終的なコマセカゴの高さ */
+
+  const finalBasketHeight =
+
+    smokeTop + move;
+
+  /* うえバリの海底からの高さ */
+
+  const ue =
+
+    finalBasketHeight - upperVertical;
+
+  /* したバリの海底からの高さ */
+
+  const shita =
+
+    finalBasketHeight - mainVertical;
+
+  /* 計算結果表示 */
+
+  $("ue").textContent =
+
+    fmtHeight(ue);
 
   $("shita_result").textContent =
-    fmt(shita);
 
-  /* 円周表示を更新 */
+    fmtHeight(shita);
+
+  /* 円周表示 */
 
   plot(t1, "turn1");
 
   plot(t2, "turn2");
 
+  /* 海底接触警告 */
+
+  if (shita <= 0 || ue <= 0) {
+
+    $("warning").textContent =
+
+      "注意：ハリが海底に接触する可能性があります";
+
+  } else if (shita < 10 || ue < 10) {
+
+    $("warning").textContent =
+
+      "注意：ハリが海底に近い位置にあります";
+
+  } else {
+
+    $("warning").textContent = "";
+
+  }
+
 }
 
-/* 入力表示の更新 */
+/* 入力表示更新 */
 
 function updateDisplay() {
 
   Object.keys(values).forEach(key => {
 
     $(key + "_display").textContent =
+
       (values[key] || "—") + " cm";
 
   });
+
+  /* 潮流選択状態 */
+
+  document.querySelectorAll(".currentButton")
+
+    .forEach(button => {
+
+      const selected =
+
+        Number(button.dataset.current)
+          === current;
+
+      button.classList.toggle(
+
+        "selected",
+
+        selected
+
+      );
+
+      button.setAttribute(
+
+        "aria-pressed",
+
+        String(selected)
+
+      );
+
+    });
 
   calc();
 
 }
 
-/* 入力値の検証 */
+/* 入力値検証 */
 
 function validValue(key) {
 
   const v = num(key);
 
-  return Number.isFinite(v) &&
-    v >= 0 &&
-    (key !== "reel" || v > 0);
+  return Number.isFinite(v)
+
+    && v >= 0
+
+    && (key !== "reel" || v > 0);
 
 }
+
+/* 潮流選択ボタン */
+
+document.querySelectorAll(".currentButton")
+
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      current = Number(
+
+        button.dataset.current
+
+      );
+
+      if (!active || validValue(active)) {
+
+        saveValues();
+
+      }
+
+      updateDisplay();
+
+    });
+
+  });
 
 /* 入力項目の選択 */
 
 document.querySelectorAll(".field")
+
   .forEach(button => {
 
     button.addEventListener("click", () => {
@@ -888,11 +1387,15 @@ document.querySelectorAll(".field")
       fresh = true;
 
       document.querySelectorAll(".field")
+
         .forEach(b => {
 
           b.classList.toggle(
+
             "selected",
+
             b === button
+
           );
 
         });
@@ -900,20 +1403,25 @@ document.querySelectorAll(".field")
       $("keypad").hidden = false;
 
       $("keyhint").textContent =
+
         button.querySelector("span")
+
           .textContent + " を入力";
 
       $("keypad").scrollIntoView({
+
         block: "nearest"
+
       });
 
     });
 
   });
 
-/* 数字パッドの処理 */
+/* 数字パッド処理 */
 
 document.querySelectorAll("[data-key]")
+
   .forEach(button => {
 
     button.addEventListener("click", () => {
@@ -937,11 +1445,15 @@ document.querySelectorAll("[data-key]")
         if (fresh) v = "";
 
         if (key === "." && v.includes(".")) {
+
           return;
+
         }
 
         if (key === "." && !v) {
+
           v = "0";
+
         }
 
         if (v.length >= 9) return;
@@ -967,6 +1479,7 @@ $("done").addEventListener("click", () => {
   if (active && !validValue(active)) {
 
     $("keyhint").textContent =
+
       "有効な数値を入力してください";
 
     return;
@@ -980,6 +1493,7 @@ $("done").addEventListener("click", () => {
   $("keypad").hidden = true;
 
   document.querySelectorAll(".field")
+
     .forEach(b => {
 
       b.classList.remove("selected");
@@ -987,11 +1501,15 @@ $("done").addEventListener("click", () => {
     });
 
   $("keyhint").textContent =
+
     "変更する項目をタップ";
 
   window.scrollTo({
+
     top: 0,
+
     behavior: "smooth"
+
   });
 
 });
@@ -1000,12 +1518,14 @@ $("done").addEventListener("click", () => {
 
 updateDisplay();
 
-/* オフライン対応 */
+/* Service Worker */
 
 if ("serviceWorker" in navigator) {
 
   navigator.serviceWorker
+
     .register("./service-worker.js")
+
     .catch(console.error);
 
 }
