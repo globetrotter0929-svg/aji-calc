@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="ja">
 <head>
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111827">
 
 <link rel="manifest" href="./manifest.json">
@@ -11,6 +13,7 @@
 <title>ライトアジ棚計算</title>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -35,6 +38,8 @@ body {
   padding: 8px;
   margin-bottom: 8px;
 }
+
+/* 円周表示 */
 
 .plotRow,
 .heightRow {
@@ -61,6 +66,8 @@ body {
   margin: auto;
 }
 
+/* 上下バリ高さ */
+
 .heightCard {
   background: #f8fafc;
   border: 1px solid #d1d5db;
@@ -85,31 +92,7 @@ body {
   font-weight: 700;
 }
 
-.syncRow {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 5px;
-  margin-top: 8px;
-}
-
-.syncCard {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 9px;
-  text-align: center;
-  padding: 7px 2px;
-}
-
-.syncTitle {
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.syncValue {
-  font-size: 22px;
-  font-weight: 800;
-  color: #166534;
-}
+/* 潮流選択 */
 
 .currentTitle {
   font-size: 14px;
@@ -148,6 +131,8 @@ body {
   color: white;
   border-color: #2563eb;
 }
+
+/* 入力設定 */
 
 .fields {
   display: grid;
@@ -188,6 +173,8 @@ body {
   margin: 5px 0 8px;
 }
 
+/* 数字パッド */
+
 .keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -208,6 +195,7 @@ body {
   font-size: 28px;
   font-weight: 700;
   touch-action: manipulation;
+  cursor: pointer;
 }
 
 .keypad button:active {
@@ -225,6 +213,8 @@ body {
   font-size: 20px;
 }
 
+/* 警告 */
+
 .warning {
   color: #dc2626;
   font-size: 12px;
@@ -237,7 +227,10 @@ body {
   display: none;
 }
 
+/* スマートフォン */
+
 @media(max-width: 520px) {
+
   .wrap {
     padding: 5px;
   }
@@ -253,7 +246,9 @@ body {
   .heightValue {
     font-size: 34px;
   }
+
 }
+
 </style>
 </head>
 
@@ -261,28 +256,36 @@ body {
 
 <div class="wrap">
 
-  <!-- 巻き回数 -->
+  <!-- 計算結果 -->
 
   <div class="card">
 
     <div class="plotRow">
 
       <div class="plotCard">
+
         <div class="plotTitle">
           海底からコマセカゴ
         </div>
+
         <svg id="turn1"
-             viewBox="0 0 220 220">
+             viewBox="0 0 220 220"
+             role="img">
         </svg>
+
       </div>
 
       <div class="plotCard">
+
         <div class="plotTitle">
           煙幕への移動
         </div>
+
         <svg id="turn2"
-             viewBox="0 0 220 220">
+             viewBox="0 0 220 220"
+             role="img">
         </svg>
+
       </div>
 
     </div>
@@ -292,49 +295,35 @@ body {
     <div class="heightRow">
 
       <div class="heightCard">
-        <div class="heightTitle">うえバリ</div>
-        <div class="heightValue">
-          <span id="upperHeight">-</span>
-          <span class="unit">cm</span>
+
+        <div class="heightTitle">
+          うえバリ
         </div>
+
+        <div class="heightValue">
+
+          <span id="upperHeight">-</span>
+
+          <span class="unit">cm</span>
+
+        </div>
+
       </div>
 
       <div class="heightCard">
-        <div class="heightTitle">したバリ</div>
+
+        <div class="heightTitle">
+          したバリ
+        </div>
+
         <div class="heightValue">
+
           <span id="lowerHeight">-</span>
+
           <span class="unit">cm</span>
+
         </div>
-      </div>
 
-    </div>
-
-    <!-- 推定同調時間 -->
-
-    <div class="syncRow">
-
-      <div class="syncCard">
-        <div class="syncTitle">うえバリ同調</div>
-        <div class="syncValue">
-          <span id="upperSync">-</span>
-          <span class="unit">秒</span>
-        </div>
-      </div>
-
-      <div class="syncCard">
-        <div class="syncTitle">したバリ同調</div>
-        <div class="syncValue">
-          <span id="lowerSync">-</span>
-          <span class="unit">秒</span>
-        </div>
-      </div>
-
-      <div class="syncCard">
-        <div class="syncTitle">いずれか同調</div>
-        <div class="syncValue">
-          <span id="totalSync">-</span>
-          <span class="unit">秒</span>
-        </div>
       </div>
 
     </div>
@@ -353,24 +342,44 @@ body {
 
     <div class="currentRow">
 
-      <button class="currentButton" data-current="0">
-        潮止まり<strong>0°</strong>
+      <button class="currentButton"
+              data-current="0">
+
+        潮止まり
+        <strong>0°</strong>
+
       </button>
 
-      <button class="currentButton" data-current="10">
-        緩い<strong>10°</strong>
+      <button class="currentButton"
+              data-current="10">
+
+        緩い
+        <strong>10°</strong>
+
       </button>
 
-      <button class="currentButton" data-current="20">
-        適度<strong>20°</strong>
+      <button class="currentButton"
+              data-current="20">
+
+        適度
+        <strong>20°</strong>
+
       </button>
 
-      <button class="currentButton" data-current="30">
-        やや速い<strong>30°</strong>
+      <button class="currentButton"
+              data-current="30">
+
+        やや速い
+        <strong>30°</strong>
+
       </button>
 
-      <button class="currentButton" data-current="45">
-        速い<strong>45°</strong>
+      <button class="currentButton"
+              data-current="45">
+
+        速い
+        <strong>45°</strong>
+
       </button>
 
     </div>
@@ -381,7 +390,9 @@ body {
 
   <div class="card">
 
-    <div class="muted">入力設定</div>
+    <div class="muted">
+      入力設定
+    </div>
 
     <div class="fields" id="fields"></div>
 
@@ -411,7 +422,9 @@ body {
         クリア
       </button>
 
-      <button id="done">入力完了</button>
+      <button id="done">
+        入力完了
+      </button>
 
     </div>
 
@@ -428,117 +441,96 @@ const $ = id => document.getElementById(id);
 ===================================== */
 
 const values = {
-  reel: "70",
+
+  reel: "67",
+
   komase: "180",
+
   hookgap: "80",
+
   branch: "18",
-  shakuri: "50",
-  startHeight: "150"
+
+  shakuri: "80",
+
+  startHeight: "150",
+
+  sinking: "10"
+
 };
 
 const labels = {
+
   reel: "1リール巻き",
+
   komase: "コマセカゴからしたバリまでの長さ",
+
   hookgap: "上下バリ間隔",
+
   branch: "枝ス長",
+
   shakuri: "シャクリ幅",
-  startHeight: "コマセ撒き開始高さ"
-};
 
-/* =====================================
-   コマセ・仕掛けの物理モデル
-   仮説値
-===================================== */
+  startHeight: "コマセ撒き開始高さ",
 
-const MODEL = {
-
-  // コマセ沈降速度 cm/秒
-  sinkingSpeed: 2,
-
-  // 1秒当たりの巻き回数
-  windingSpeed: 1,
-
-  // シャクリ時間 秒
-  shakeDuration: 1,
-
-  // コマセ初期拡散半径 cm
-  initialRadius: 10,
-
-  // 拡散半径増加速度 cm/秒
-  diffusionSpeed: 3,
-
-  // 同調評価時間 秒
-  evaluationTime: 30,
-
-  // 時間計算刻み 秒
-  timeStep: 0.2,
-
-  // シャクリ中の放出粒子群数
-  particleCount: 11,
-
-  // 巻き回数探索刻み
-  turnStep: 0.01,
-
-  // 最大探索巻き回数
-  maxTurns: 12
+  sinking: "コマセ沈降距離"
 
 };
 
 /* =====================================
-   潮流別設定
+   潮流別角度設定
 ===================================== */
 
 const currentSettings = {
 
   0: {
     mainAngle: 0,
-    branchAngle: 0,
-    knots: 0
+    branchAngle: 0
   },
 
   10: {
     mainAngle: 10,
-    branchAngle: 18,
-    knots: 0.25
+    branchAngle: 18
   },
 
   20: {
     mainAngle: 20,
-    branchAngle: 35,
-    knots: 0.5
+    branchAngle: 35
   },
 
   30: {
     mainAngle: 30,
-    branchAngle: 50,
-    knots: 0.7
+    branchAngle: 50
   },
 
   45: {
     mainAngle: 45,
-    branchAngle: 70,
-    knots: 1
+    branchAngle: 70
   }
 
 };
 
 let current = 20;
 
-const STORAGE_KEY = "ajiCalcValues_v3";
+/* =====================================
+   保存設定
+===================================== */
+
+const STORAGE_KEY = "ajiCalcValues_v4";
 
 const colors = [
+
   "#111111",
   "#0047D7",
   "#16A34A",
   "#EA580C",
   "#9333EA",
   "#DC2626"
+
 ];
 
 let active = null;
 let fresh = true;
 let previousValue = "";
-let calcTimer = null;
 
 /* =====================================
    保存・復元
@@ -547,7 +539,9 @@ let calcTimer = null;
 try {
 
   const saved = JSON.parse(
+
     localStorage.getItem(STORAGE_KEY)
+
   );
 
   if (saved && saved.values) {
@@ -555,17 +549,27 @@ try {
     Object.keys(values).forEach(key => {
 
       const raw = saved.values[key];
+
       const n = Number(raw);
 
       if (
+
         raw !== undefined &&
+
         raw !== null &&
+
         raw !== "" &&
+
         Number.isFinite(n) &&
+
         n >= 0 &&
+
         (key !== "reel" || n > 0)
+
       ) {
+
         values[key] = String(raw);
+
       }
 
     });
@@ -573,13 +577,21 @@ try {
   }
 
   if (
+
     saved &&
+
     Object.prototype.hasOwnProperty.call(
+
       currentSettings,
+
       saved.current
+
     )
+
   ) {
+
     current = Number(saved.current);
+
   }
 
 } catch(e) {}
@@ -587,10 +599,21 @@ try {
 function saveValues() {
 
   try {
+
     localStorage.setItem(
+
       STORAGE_KEY,
-      JSON.stringify({values, current})
+
+      JSON.stringify({
+
+        values,
+
+        current
+
+      })
+
     );
+
   } catch(e) {}
 
 }
@@ -600,16 +623,23 @@ function saveValues() {
 ===================================== */
 
 function rad(degrees) {
+
   return degrees * Math.PI / 180;
+
 }
 
 function num(key) {
 
   if (
+
     values[key] === "" ||
+
     values[key] === "."
+
   ) {
+
     return NaN;
+
   }
 
   return Number(values[key]);
@@ -620,7 +650,11 @@ function fmt(n, digits = 2) {
 
   if (!Number.isFinite(n)) return "-";
 
-  return String(Number(n.toFixed(digits)));
+  return String(
+
+    Number(n.toFixed(digits))
+
+  );
 
 }
 
@@ -629,7 +663,9 @@ function validValue(key) {
   const n = num(key);
 
   return Number.isFinite(n)
+
     && n >= 0
+
     && (key !== "reel" || n > 0);
 
 }
@@ -641,8 +677,11 @@ function validValue(key) {
 function polar(r, degrees) {
 
   return {
+
     x: 110 + r * Math.cos(rad(degrees)),
+
     y: 110 + r * Math.sin(rad(degrees))
+
   };
 
 }
@@ -650,6 +689,7 @@ function polar(r, degrees) {
 function arcPath(r, start, end) {
 
   const p1 = polar(r, start);
+
   const p2 = polar(r, end);
 
   const large = end - start > 180 ? 1 : 0;
@@ -666,49 +706,71 @@ function plot(value, id) {
   if (!Number.isFinite(value) || value < 0) {
 
     svg.innerHTML = `
+
       <text x="110" y="110"
+
         text-anchor="middle"
+
         dominant-baseline="central"
+
         font-size="42"
+
         font-weight="800">-</text>`;
 
+    svg.setAttribute("aria-label", "計算不可");
+
     return;
+
   }
 
   const rounded = Number(value.toFixed(2));
 
   const count = Math.min(
+
     6,
+
     Math.ceil(rounded)
+
   );
 
   const outer = 102;
+
   const available = 50;
 
   const required =
+
     Math.max(0, count - 1) * 8
+
     + (count > 0 ? 24 : 0);
 
   const scale = required > 0
+
     ? Math.min(1, available / required)
+
     : 1;
 
   let edge = outer;
 
   let html = `
+
     <circle cx="110" cy="110"
+
       r="${outer}" fill="white"/>`;
 
   for (let i = 0; i < count; i++) {
 
     const width =
+
       (i === count - 1 ? 24 : 8) * scale;
 
     const r = edge - width / 2;
 
     const progress = Math.max(
+
       0,
+
       Math.min(1, rounded - i)
+
     );
 
     const color = colors[i % colors.length];
@@ -716,33 +778,53 @@ function plot(value, id) {
     if (progress >= 1) {
 
       html += `
+
         <circle cx="110" cy="110"
+
           r="${r}"
+
           fill="none"
+
           stroke="${color}"
+
           stroke-width="${width}"/>`;
 
     } else if (progress > 0) {
 
       html += `
+
         <path
+
           d="${arcPath(
+
             r,
+
             -90,
+
             -90 + progress * 360
+
           )}"
+
           fill="none"
+
           stroke="${color}"
+
           stroke-width="${width}"
+
           stroke-linecap="butt"/>`;
 
     }
 
     html += `
+
       <circle cx="110" cy="110"
+
         r="${edge}"
+
         fill="none"
+
         stroke="#111827"
+
         stroke-width="0.6"/>`;
 
     edge -= width;
@@ -752,15 +834,23 @@ function plot(value, id) {
   if (count > 0) {
 
     html += `
+
       <circle cx="110" cy="110"
+
         r="${edge}"
+
         fill="none"
+
         stroke="#111827"
+
         stroke-width="0.6"/>
 
       <line x1="110" y1="1"
+
         x2="110" y2="7"
+
         stroke="#111827"
+
         stroke-width="2"/>`;
 
   }
@@ -768,25 +858,39 @@ function plot(value, id) {
   const label = fmt(rounded);
 
   const fontSize =
+
     label.length > 7 ? 20 :
+
     label.length > 5 ? 28 :
+
     label.length > 4 ? 36 : 46;
 
   html += `
+
     <text x="110" y="110"
+
       text-anchor="middle"
+
       dominant-baseline="central"
+
       font-family="Arial,sans-serif"
+
       font-size="${fontSize}"
+
       font-weight="800"
+
       fill="#111827">${label}</text>`;
 
   if (rounded > 6) {
 
     html += `
+
       <text x="110" y="138"
+
         text-anchor="middle"
+
         font-size="11"
+
         fill="#dc2626">円表示は6巻まで</text>`;
 
   }
@@ -794,485 +898,268 @@ function plot(value, id) {
   svg.innerHTML = html;
 
   svg.setAttribute(
+
     "aria-label",
+
     `${label}巻き`
+
   );
 
 }
 
 /* =====================================
-   仕掛けの位置計算
+   中央一致方式による計算
+
+   沈降後の煙幕中央
+        ＝
+   潮流によって傾いた上下バリの中央
 ===================================== */
-
-function hookGeometry(L, D, B, setting) {
-
-  const alpha = rad(setting.mainAngle);
-  const beta = rad(setting.branchAngle);
-
-  return {
-
-    upperX:
-      (L - D) * Math.sin(alpha)
-      + B * Math.sin(beta),
-
-    upperDrop:
-      (L - D) * Math.cos(alpha)
-      + B * Math.cos(beta),
-
-    lowerX:
-      L * Math.sin(alpha),
-
-    lowerDrop:
-      L * Math.cos(alpha)
-
-  };
-
-}
-
-/* =====================================
-   コマセ放出モデル
-
-   シャクリ中に複数の高さから
-   順次コマセを放出
-===================================== */
-
-function createParticles(H, S) {
-
-  const particles = [];
-
-  for (
-    let i = 0;
-    i < MODEL.particleCount;
-    i++
-  ) {
-
-    const fraction =
-      i / (MODEL.particleCount - 1);
-
-    particles.push({
-
-      z0: H + S * fraction,
-
-      releaseTime:
-        MODEL.shakeDuration * fraction
-
-    });
-
-  }
-
-  return particles;
-
-}
-
-/* =====================================
-   煙幕内にハリが存在するか判定
-
-   水平方向と鉛直方向を
-   同時に評価
-===================================== */
-
-function isSynced(
-  hookX,
-  hookZ,
-  time,
-  particles,
-  flow
-) {
-
-  for (const p of particles) {
-
-    const age = time - p.releaseTime;
-
-    if (age < 0) continue;
-
-    // 潮下への移動
-
-    const x = flow * age;
-
-    // コマセ沈降
-
-    const z =
-      p.z0 - MODEL.sinkingSpeed * age;
-
-    // 海底に到達した粒子群は除外
-
-    if (z <= 0) continue;
-
-    // コマセ拡散
-
-    const radius =
-      MODEL.initialRadius
-      + MODEL.diffusionSpeed * age;
-
-    const dx = hookX - x;
-    const dz = hookZ - z;
-
-    // 2次元空間での同調判定
-
-    if (
-      dx * dx + dz * dz
-      <= radius * radius
-    ) {
-
-      return true;
-
-    }
-
-  }
-
-  return false;
-
-}
-
-/* =====================================
-   特定の巻き回数での同調時間評価
-===================================== */
-
-function evaluate(
-  turns,
-  R,
-  H,
-  S,
-  geometry,
-  particles,
-  flow
-) {
-
-  const move = turns * R;
-
-  const basketHeight = H + S + move;
-
-  const upperZ =
-    basketHeight - geometry.upperDrop;
-
-  const lowerZ =
-    basketHeight - geometry.lowerDrop;
-
-  // 海底接触する候補は除外
-
-  if (upperZ <= 0 || lowerZ <= 0) {
-
-    return null;
-
-  }
-
-  // シャクリと巻き上げに必要な時間
-
-  const stopTime =
-    MODEL.shakeDuration
-    + turns / MODEL.windingSpeed;
-
-  let upperSync = 0;
-  let lowerSync = 0;
-  let totalSync = 0;
-  let bothSync = 0;
-
-  const steps = Math.round(
-    MODEL.evaluationTime / MODEL.timeStep
-  );
-
-  // 巻き上げ停止後の同調時間
-
-  for (let i = 0; i < steps; i++) {
-
-    const t =
-      stopTime
-      + (i + 0.5) * MODEL.timeStep;
-
-    const upper = isSynced(
-      geometry.upperX,
-      upperZ,
-      t,
-      particles,
-      flow
-    );
-
-    const lower = isSynced(
-      geometry.lowerX,
-      lowerZ,
-      t,
-      particles,
-      flow
-    );
-
-    if (upper) {
-      upperSync += MODEL.timeStep;
-    }
-
-    if (lower) {
-      lowerSync += MODEL.timeStep;
-    }
-
-    if (upper || lower) {
-      totalSync += MODEL.timeStep;
-    }
-
-    if (upper && lower) {
-      bothSync += MODEL.timeStep;
-    }
-
-  }
-
-  return {
-
-    turns,
-    upperZ,
-    lowerZ,
-    upperSync,
-    lowerSync,
-    totalSync,
-    bothSync
-
-  };
-
-}
-
-/* =====================================
-   最適巻き回数の探索
-===================================== */
-
-function optimize(R, L, D, B, S, H) {
-
-  const setting = currentSettings[current];
-
-  // ノットをcm/秒に変換
-
-  const flow = setting.knots * 51.4444;
-
-  const geometry = hookGeometry(
-    L, D, B, setting
-  );
-
-  const particles = createParticles(H, S);
-
-  // 煙幕上端への従来の移動回数
-
-  const referenceTurns =
-    geometry.upperDrop / R;
-
-  // 探索範囲
-
-  const maxTurns = Math.min(
-    MODEL.maxTurns,
-    Math.max(
-      geometry.upperDrop,
-      geometry.lowerDrop
-    ) / R + 2
-  );
-
-  const count = Math.floor(
-    maxTurns / MODEL.turnStep
-  );
-
-  let best = null;
-
-  const EPS = 0.000001;
-
-  for (let i = 0; i <= count; i++) {
-
-    const turns = Number(
-      (i * MODEL.turnStep).toFixed(2)
-    );
-
-    const result = evaluate(
-      turns,
-      R,
-      H,
-      S,
-      geometry,
-      particles,
-      flow
-    );
-
-    if (!result) continue;
-
-    if (!best) {
-
-      best = result;
-      continue;
-
-    }
-
-    // 優先順位1：
-    // いずれかのハリの同調時間
-
-    if (
-      result.totalSync
-      > best.totalSync + EPS
-    ) {
-
-      best = result;
-      continue;
-
-    }
-
-    if (
-      Math.abs(
-        result.totalSync - best.totalSync
-      ) > EPS
-    ) {
-
-      continue;
-
-    }
-
-    // 優先順位2：
-    // 上下バリの同調時間の合計
-
-    const resultSum =
-      result.upperSync + result.lowerSync;
-
-    const bestSum =
-      best.upperSync + best.lowerSync;
-
-    if (resultSum > bestSum + EPS) {
-
-      best = result;
-      continue;
-
-    }
-
-    if (
-      Math.abs(resultSum - bestSum) > EPS
-    ) {
-
-      continue;
-
-    }
-
-    // 優先順位3：
-    // 従来の煙幕上端への巻き回数に
-    // 近い候補を採用
-
-    if (
-      Math.abs(
-        result.turns - referenceTurns
-      )
-      <
-      Math.abs(
-        best.turns - referenceTurns
-      )
-    ) {
-
-      best = result;
-
-    }
-
-  }
-
-  return best;
-
-}
-
-/* =====================================
-   計算結果の表示
-===================================== */
-
-function clearResults(message) {
-
-  plot(NaN, "turn1");
-  plot(NaN, "turn2");
-
-  [
-    "upperHeight",
-    "lowerHeight",
-    "upperSync",
-    "lowerSync",
-    "totalSync"
-  ].forEach(id => {
-
-    $(id).textContent = "-";
-
-  });
-
-  $("warning").textContent = message;
-
-}
 
 function calc() {
 
   const R = num("reel");
+
   const L = num("komase");
+
   const D = num("hookgap");
+
   const B = num("branch");
+
   const S = num("shakuri");
+
   const H = num("startHeight");
 
+  const C = num("sinking");
+
+  /* 入力値検証 */
+
   if (
-    [R,L,D,B,S,H].some(
+
+    [R,L,D,B,S,H,C].some(
+
       n => !Number.isFinite(n) || n < 0
+
     )
+
     || R <= 0
+
     || D > L
+
   ) {
 
     clearResults("入力値を確認してください");
+
     return;
 
   }
 
-  const best = optimize(
-    R,L,D,B,S,H
-  );
+  /* 潮流角度 */
 
-  plot(H / R, "turn1");
+  const setting = currentSettings[current];
 
-  if (!best) {
+  const alpha = rad(setting.mainAngle);
+
+  const beta = rad(setting.branchAngle);
+
+  /* コマセカゴからしたバリまでの鉛直距離 */
+
+  const lowerDrop =
+
+    L * Math.cos(alpha);
+
+  /* コマセカゴからうえバリまでの鉛直距離 */
+
+  const upperDrop =
+
+    (L - D) * Math.cos(alpha)
+
+    + B * Math.cos(beta);
+
+  /* 実質上下バリ間隔 */
+
+  const hookGap =
+
+    lowerDrop - upperDrop;
+
+  /* 上下バリの位置関係を確認 */
+
+  if (hookGap < 0) {
 
     clearResults(
-      "海底接触を避ける巻き回数が見つかりません"
-    );
 
-    plot(H / R, "turn1");
+      "枝スが長すぎるため上下バリの位置が逆転しています"
+
+    );
 
     return;
 
   }
 
-  // 同調できない場合は推奨値を表示しない
+  /* 海底からコマセカゴまで */
 
-  if (best.totalSync <= 0) {
+  const t1 = H / R;
+
+  plot(t1, "turn1");
+
+  /* 沈降後のコマセ煙幕上端 */
+
+  const smokeTop =
+
+    H + S - C;
+
+  /* コマセ煙幕が海底まで沈降した場合 */
+
+  if (smokeTop <= 0) {
+
+    clearResults(
+
+      "コマセ煙幕が海底まで沈降しています"
+
+    );
+
+    plot(t1, "turn1");
+
+    return;
+
+  }
+
+  /* 沈降後のコマセ煙幕下端 */
+
+  const smokeBottom =
+
+    Math.max(0, H - C);
+
+  /* 沈降後のコマセ煙幕中央 */
+
+  const smokeCenter =
+
+    (smokeTop + smokeBottom) / 2;
+
+  /* 沈降後の煙幕の厚さ */
+
+  const smokeThickness =
+
+    smokeTop - smokeBottom;
+
+  /* コマセ煙幕中央に上下バリ中央を合わせる */
+
+  const targetUpper =
+
+    smokeCenter + hookGap / 2;
+
+  const targetLower =
+
+    smokeCenter - hookGap / 2;
+
+  /* 目標とするコマセカゴの高さ */
+
+  const targetBasketHeight =
+
+    targetLower + lowerDrop;
+
+  /* シャクリ直後のコマセカゴ高さ */
+
+  const basketAfterShake =
+
+    H + S;
+
+  /* 必要な追加移動距離 */
+
+  const move =
+
+    targetBasketHeight - basketAfterShake;
+
+  /* 追加巻き回数 */
+
+  const rawTurns = move / R;
+
+  /* 巻き戻しが必要な場合は警告 */
+
+  if (rawTurns < 0) {
 
     plot(NaN, "turn2");
 
-    $("upperHeight").textContent = "-";
-    $("lowerHeight").textContent = "-";
+    $("upperHeight").textContent =
 
-    $("upperSync").textContent = "0";
-    $("lowerSync").textContent = "0";
-    $("totalSync").textContent = "0";
+      fmt(targetUpper, 1);
+
+    $("lowerHeight").textContent =
+
+      fmt(targetLower, 1);
 
     $("warning").textContent =
-      "現在のモデルでは同調条件が見つかりません";
+
+      `中央一致には${fmt(-move, 1)}cmの糸出しが必要です。高さは糸出し後の目標値です。`;
 
     return;
 
   }
 
-  plot(best.turns, "turn2");
+  /* 表示する巻き回数に丸める */
+
+  const t2 =
+
+    Math.round(rawTurns * 100) / 100;
+
+  /* 実際の巻き回数に対応するカゴ高さ */
+
+  const finalBasketHeight =
+
+    basketAfterShake + t2 * R;
+
+  /* 最終的な上下バリの高さ */
+
+  const upperHeight =
+
+    finalBasketHeight - upperDrop;
+
+  const lowerHeight =
+
+    finalBasketHeight - lowerDrop;
+
+  /* 計算結果表示 */
+
+  plot(t2, "turn2");
 
   $("upperHeight").textContent =
-    fmt(best.upperZ, 1);
+
+    fmt(upperHeight, 1);
 
   $("lowerHeight").textContent =
-    fmt(best.lowerZ, 1);
 
-  $("upperSync").textContent =
-    fmt(best.upperSync, 1);
+    fmt(lowerHeight, 1);
 
-  $("lowerSync").textContent =
-    fmt(best.lowerSync, 1);
+  /* 警告判定 */
 
-  $("totalSync").textContent =
-    fmt(best.totalSync, 1);
+  if (lowerHeight <= 0 || upperHeight <= 0) {
 
-  if (
-    best.lowerZ < 10 ||
-    best.upperZ < 10
+    $("warning").textContent =
+
+      "注意：ハリが海底に接触します";
+
+  } else if (lowerHeight < 10) {
+
+    $("warning").textContent =
+
+      "注意：したバリが海底に近い位置にあります";
+
+  } else if (hookGap > smokeThickness) {
+
+    $("warning").textContent =
+
+      "上下バリ間隔が煙幕の厚さを超えています";
+
+  } else if (
+
+    upperHeight > smokeTop ||
+
+    lowerHeight < smokeBottom
+
   ) {
 
     $("warning").textContent =
-      "注意：ハリが海底に近い位置にあります";
+
+      "巻き回数の丸めによりハリが煙幕範囲から外れています";
 
   } else {
 
@@ -1283,81 +1170,113 @@ function calc() {
 }
 
 /* =====================================
+   計算結果クリア
+===================================== */
+
+function clearResults(message) {
+
+  plot(NaN, "turn1");
+
+  plot(NaN, "turn2");
+
+  $("upperHeight").textContent = "-";
+
+  $("lowerHeight").textContent = "-";
+
+  $("warning").textContent = message;
+
+}
+
+/* =====================================
    入力項目の生成
 ===================================== */
 
 $("fields").innerHTML =
+
   Object.keys(values).map(key => `
 
     <button type="button"
+
       class="field"
+
       data-field="${key}">
 
       <span>${labels[key]}</span>
 
       <strong id="${key}_display">
+
         ${values[key]} cm
+
       </strong>
 
     </button>
 
   `).join("");
 
-function updateDisplay(immediate = false) {
+/* =====================================
+   表示更新
+===================================== */
+
+function updateDisplay() {
 
   Object.keys(values).forEach(key => {
 
     $(key + "_display").textContent =
+
       (values[key] || "—") + " cm";
 
   });
 
   document.querySelectorAll(
+
     ".currentButton"
+
   ).forEach(button => {
 
     const selected =
+
       Number(button.dataset.current)
+
       === current;
 
     button.classList.toggle(
+
       "selected",
+
       selected
+
     );
 
     button.setAttribute(
+
       "aria-pressed",
+
       String(selected)
+
     );
 
   });
 
-  clearTimeout(calcTimer);
-
-  if (immediate) {
-
-    calc();
-
-  } else {
-
-    calcTimer = setTimeout(calc, 150);
-
-  }
+  calc();
 
 }
 
 /* =====================================
-   潮流ボタン
+   潮流選択
 ===================================== */
 
 document.querySelectorAll(
+
   ".currentButton"
+
 ).forEach(button => {
 
   button.addEventListener("click", () => {
 
     current = Number(
+
       button.dataset.current
+
     );
 
     if (!active || validValue(active)) {
@@ -1366,18 +1285,20 @@ document.querySelectorAll(
 
     }
 
-    updateDisplay(true);
+    updateDisplay();
 
   });
 
 });
 
 /* =====================================
-   入力項目の選択
+   入力項目選択
 ===================================== */
 
 document.querySelectorAll(
+
   ".field"
+
 ).forEach(button => {
 
   button.addEventListener("click", () => {
@@ -1397,12 +1318,17 @@ document.querySelectorAll(
     fresh = true;
 
     document.querySelectorAll(
+
       ".field"
+
     ).forEach(b => {
 
       b.classList.toggle(
+
         "selected",
+
         b === button
+
       );
 
     });
@@ -1410,10 +1336,13 @@ document.querySelectorAll(
     $("keypad").hidden = false;
 
     $("keyhint").textContent =
+
       labels[active] + " を入力";
 
     $("keypad").scrollIntoView({
+
       block: "nearest"
+
     });
 
     updateDisplay();
@@ -1427,7 +1356,9 @@ document.querySelectorAll(
 ===================================== */
 
 document.querySelectorAll(
+
   "[data-key]"
+
 ).forEach(button => {
 
   button.addEventListener("click", () => {
@@ -1451,11 +1382,15 @@ document.querySelectorAll(
       if (fresh) v = "";
 
       if (key === "." && v.includes(".")) {
+
         return;
+
       }
 
       if (key === "." && !v) {
+
         v = "0";
+
       }
 
       if (v.length >= 7) return;
@@ -1483,6 +1418,7 @@ $("done").addEventListener("click", () => {
   if (active && !validValue(active)) {
 
     $("keyhint").textContent =
+
       "有効な数値を入力してください";
 
     return;
@@ -1496,7 +1432,9 @@ $("done").addEventListener("click", () => {
   $("keypad").hidden = true;
 
   document.querySelectorAll(
+
     ".field"
+
   ).forEach(b => {
 
     b.classList.remove("selected");
@@ -1504,13 +1442,17 @@ $("done").addEventListener("click", () => {
   });
 
   $("keyhint").textContent =
+
     "変更する項目をタップ";
 
-  updateDisplay(true);
+  updateDisplay();
 
   window.scrollTo({
+
     top: 0,
+
     behavior: "smooth"
+
   });
 
 });
@@ -1519,14 +1461,16 @@ $("done").addEventListener("click", () => {
    初期表示
 ===================================== */
 
-updateDisplay(true);
+updateDisplay();
 
 /* Service Worker */
 
 if ("serviceWorker" in navigator) {
 
   navigator.serviceWorker
+
     .register("./service-worker.js")
+
     .catch(console.error);
 
 }
